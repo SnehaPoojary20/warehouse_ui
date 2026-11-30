@@ -1,0 +1,18 @@
+:root {
+  --color-background: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-border: #dce3ec;
+  --color-text: #172033;
+  --color-muted: #64748b;
+  --color-primary: #1d4ed8;
+  --color-primary-soft: #e0e7ff;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-transfer: #2563eb;
+  --color-transfer-soft: #eff6ff;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --shadow-card: 0 10px 30px rgb(15 23 42 / 8%);
+}

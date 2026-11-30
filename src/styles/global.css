@@ -1,0 +1,117 @@
+@import "./variables.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.button {
+  border: 0;
+  border-radius: var(--radius-small);
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.button.primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.button.secondary {
+  background: #eef2f7;
+  color: var(--color-text);
+}
+
+.button.danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.field span {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  padding: 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: white;
+}
+
+.alert {
+  padding: 0.75rem;
+  border-radius: var(--radius-small);
+  margin-bottom: 1rem;
+}
+
+.alert.error {
+  background: var(--color-danger-soft);
+  color: #7f1d1d;
+}
+
+.alert.success {
+  background: var(--color-success-soft);
+  color: #14532d;
+}
+
+.alert.info {
+  background: var(--color-transfer-soft);
+  color: #1e3a8a;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 180px;
+  color: var(--color-muted);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #cbd5e1;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

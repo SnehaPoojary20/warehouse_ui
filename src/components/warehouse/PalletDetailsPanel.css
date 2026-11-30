@@ -1,0 +1,27 @@
+.pallet-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: 1.25rem;
+}
+
+.pallet-details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.pallet-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pallet-details dt {
+  color: var(--color-muted);
+}
+
+.pallet-details dd {
+  margin: 0;
+  font-weight: 600;
+}

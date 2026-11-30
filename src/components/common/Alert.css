@@ -1,0 +1,14 @@
+.alert.error {
+  background: var(--color-danger-soft);
+  color: #7f1d1d;
+}
+
+.alert.success {
+  background: var(--color-success-soft);
+  color: #14532d;
+}
+
+.alert.info {
+  background: var(--color-transfer-soft);
+  color: #1e3a8a;
+}
