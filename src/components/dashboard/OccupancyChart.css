@@ -1,0 +1,64 @@
+.occupancy-chart {
+  margin: 0;
+}
+
+.occupancy-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.chart-axis {
+  fill: var(--color-muted);
+  font-size: 11px;
+}
+
+.chart-value {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chart-occupied {
+  fill: #dc2626;
+}
+
+.chart-free {
+  fill: #16a34a;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.legend-swatch.occupied {
+  background: #dc2626;
+}
+
+.legend-swatch.free {
+  background: #16a34a;
+}
+
+.chart-empty {
+  color: var(--color-muted);
+}

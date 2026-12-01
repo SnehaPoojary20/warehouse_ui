@@ -5,7 +5,7 @@
   margin-top: 1rem;
 }
 
-/* Keeping the 5x5 floor shape on phones (columns A-E must line up). */
+/* Keep the 5x5 floor shape on phones (columns A-E must line up). */
 @media (max-width: 720px) {
   .warehouse-grid {
     gap: 0.3rem;

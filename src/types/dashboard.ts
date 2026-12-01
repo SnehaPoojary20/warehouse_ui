@@ -5,6 +5,17 @@ export type OccupancySnapshot = {
   totalCapacity: number;
 };
 
+export type DashboardPallet = {
+  id: number;
+  palletNumber: string;
+  barcode: string;
+  productName: string;
+  quantity: number;
+  location: string | null;
+  loadedBy: string | null;
+  loadedAt: string;
+};
+
 export type DashboardData = {
   current: {
     occupiedCount: number;
@@ -12,4 +23,7 @@ export type DashboardData = {
     totalCapacity: number;
   };
   history: OccupancySnapshot[];
+  utilizationPercent: number;
+  totalQuantity: number;
+  pallets: DashboardPallet[];
 };
