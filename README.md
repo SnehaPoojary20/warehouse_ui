@@ -6,9 +6,8 @@ React + TypeScript (Vite) front end for the warehouse take-home. It talks to a D
 | --- | --- |
 | UI repository | https://github.com/SnehaPoojary20/warehouse_ui |
 | API repository | https://github.com/SnehaPoojary20/warehouse-management-api (setup: [API README](https://github.com/SnehaPoojary20/warehouse-management-api/blob/main/README.md)) |
-| Hosted UI | `<HOSTED_UI_URL>` |
-| Hosted API | `<HOSTED_API_URL>` (health check: `/health/`) |
-| Browser login | `<HOSTED_UI_URL>/login` |
+| Hosted UI | `https://warehouse-ui-eight.vercel.app` |
+| Hosted API | `https://warehouse-management-api-1mb1.onrender.com` (health check: `/health/`) |
 
 Design decisions, assumptions and trade-offs are in [DESIGN.md](DESIGN.md). How AI was used and checked is in [AI_USAGE.md](AI_USAGE.md).
 

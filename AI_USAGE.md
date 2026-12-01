@@ -15,7 +15,7 @@ I used **Claude (Anthropic)** heavily on this project. Most of the backend code,
 - Tested loading pallets into free storage locations, viewing the resulting occupied state, unloading occupied locations, and confirming that the location became free afterward.
 - Checked the shuttle identifier, status, and battery percentage; checked current occupied/free counts and seven-day occupancy history on the dashboard.
 - Configured local environment variables for the API base URL, CORS origins, and demo account credentials.
-Prepared the backend and frontend for hosted deployment, including environment-based configuration, production dependencies, build/start commands, database configuration, CORS configuration, and demo seeding.
+- Prepared the backend and frontend for hosted deployment, including environment-based configuration, production dependencies, build/start commands, database configuration, CORS configuration, and demo seeding.
 - Deployed the Django API to Render with a persistent hosted database and deployed the React frontend to Vercel.
 - Configured the hosted frontend to connect to the hosted API through VITE_API_BASE_URL, and configured CORS to allow the deployed Vercel origin.
 - Verified the hosted application by logging in with the three demo accounts and testing the required role-specific workflows.

@@ -64,7 +64,7 @@ Every rule is enforced in the API by permission classes (`IsAdmin`, `IsAuditorOr
 
 **Errors:** a custom exception handler returns `{"detail": "<message>", "errors": {...}}`, so the UI can show one readable message and still map field errors.
 
-**Admin safety:** an admin cannot delete themselves or remove the last admin. 
+**Admin safety:** An admin cannot delete or change the role of their own account.. 
 
 ## 6. Live updates and mobile
 
