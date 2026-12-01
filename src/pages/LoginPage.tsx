@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import { getApiErrorMessage } from "../api/client";
@@ -78,10 +78,6 @@ export default function LoginPage() {
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Signing in…" : "Sign in"}
         </Button>
-
-        <p className="auth-footer">
-          Need an account? <Link to="/register">Create one</Link>
-        </p>
       </form>
     </div>
   );

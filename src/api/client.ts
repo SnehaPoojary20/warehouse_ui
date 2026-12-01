@@ -1,11 +1,25 @@
 import axios, { AxiosError } from "axios";
 
+export const TOKEN_KEY = "warehouse_token";
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000",
-  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+// Attach the login token to every request.
+api.interceptors.request.use((config) => {
+  try {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (token) {
+      config.headers.Authorization = `Token ${token}`;
+    }
+  } catch {
+    // storage unavailable: request goes out without a token
+  }
+  return config;
 });
 
 export function getApiErrorMessage(error: unknown): string {

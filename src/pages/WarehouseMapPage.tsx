@@ -2,8 +2,6 @@ import { useState } from "react";
 
 import { useAuth } from "../context/AuthContext";
 import { useWarehouseMap } from "../hooks/useWarehouseMap";
-import { unloadPallet } from "../api/warehouseApi";
-import { getApiErrorMessage } from "../api/client";
 import WarehouseMap from "../components/warehouse/WarehouseMap";
 import PalletDetailsPanel from "../components/warehouse/PalletDetailsPanel";
 import LoadPalletDialog from "../components/operations/LoadPalletDialog";
@@ -11,7 +9,6 @@ import UnloadPalletDialog from "../components/operations/UnloadPalletDialog";
 import Alert from "../components/common/Alert";
 import Button from "../components/common/Button";
 import Loader from "../components/common/Loader";
-import type { WarehouseLocation } from "../types/warehouse";
 import "./WarehouseMapPage.css";
 
 export default function WarehouseMapPage() {
@@ -19,30 +16,18 @@ export default function WarehouseMapPage() {
   const { locations, isLoading, error, lastSyncedAt, refresh } =
     useWarehouseMap();
 
-  const [selectedLocation, setSelectedLocation] =
-    useState<WarehouseLocation | null>(null);
+  // Keep only the selected code and derive the location from live data, so the
+  // details panel follows changes made in this or another session.
+  const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [isLoadDialogOpen, setIsLoadDialogOpen] = useState(false);
   const [isUnloadDialogOpen, setIsUnloadDialogOpen] = useState(false);
-  const [operationError, setOperationError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const selectedLocation =
+    locations.find((location) => location.code === selectedCode) ?? null;
 
   const canOperate =
     user?.role === "TECHNICIAN" || user?.role === "ADMIN";
-
-  async function handleUnload() {
-    if (!selectedLocation?.pallet) {
-      return;
-    }
-
-    setOperationError(null);
-
-    try {
-      await unloadPallet(selectedLocation.code);
-      await refresh();
-      setSelectedLocation(null);
-    } catch (caughtError) {
-      setOperationError(getApiErrorMessage(caughtError));
-    }
-  }
 
   if (isLoading) {
     return <Loader label="Loading warehouse map…" />;
@@ -61,22 +46,26 @@ export default function WarehouseMapPage() {
         </div>
 
         {canOperate ? (
-          <Button type="button" onClick={() => setIsLoadDialogOpen(true)}>
+          <Button
+            type="button"
+            onClick={() => {
+              setNotice(null);
+              setIsLoadDialogOpen(true);
+            }}
+          >
             Load pallet
           </Button>
         ) : null}
       </div>
 
       {error ? <Alert tone="error">{error}</Alert> : null}
-      {operationError ? (
-        <Alert tone="error">{operationError}</Alert>
-      ) : null}
+      {notice ? <Alert tone="success">{notice}</Alert> : null}
 
       <div className="warehouse-layout">
         <WarehouseMap
           locations={locations}
-          selectedCode={selectedLocation?.code ?? null}
-          onSelectLocation={setSelectedLocation}
+          selectedCode={selectedCode}
+          onSelectLocation={(location) => setSelectedCode(location.code)}
         />
 
         <PalletDetailsPanel location={selectedLocation} />
@@ -87,7 +76,10 @@ export default function WarehouseMapPage() {
           <Button
             type="button"
             variant="danger"
-            onClick={() => setIsUnloadDialogOpen(true)}
+            onClick={() => {
+              setNotice(null);
+              setIsUnloadDialogOpen(true);
+            }}
           >
             Unload pallet
           </Button>
@@ -98,7 +90,10 @@ export default function WarehouseMapPage() {
         <LoadPalletDialog
           locations={locations}
           onClose={() => setIsLoadDialogOpen(false)}
-          onSuccess={refresh}
+          onSuccess={() => {
+            setNotice("Pallet loaded.");
+            void refresh();
+          }}
         />
       ) : null}
 
@@ -106,7 +101,10 @@ export default function WarehouseMapPage() {
         <UnloadPalletDialog
           location={selectedLocation}
           onClose={() => setIsUnloadDialogOpen(false)}
-          onSuccess={refresh}
+          onSuccess={() => {
+            setNotice(`Pallet unloaded from ${selectedLocation.code}.`);
+            void refresh();
+          }}
         />
       ) : null}
     </div>

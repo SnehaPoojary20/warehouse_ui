@@ -1,37 +1,13 @@
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.page-subtitle {
-  margin: 0.25rem 0 0;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
-
-.warehouse-layout {
+.warehouse-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 1.25rem;
-  align-items: start;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
 }
 
-.operation-actions {
-  margin-top: 1.25rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
-@media (max-width: 900px) {
-  .warehouse-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .page-header {
-    flex-direction: column;
-    align-items: stretch;
+/* Keeping the 5x5 floor shape on phones (columns A-E must line up). */
+@media (max-width: 720px) {
+  .warehouse-grid {
+    gap: 0.3rem;
   }
 }
